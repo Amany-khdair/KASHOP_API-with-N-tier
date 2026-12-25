@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using KASHOP.DAL.Models;
 
 namespace KASHOP.DAL.Repository
 {
@@ -12,6 +13,8 @@ namespace KASHOP.DAL.Repository
         IProductRepository ProductRepository { get; }
         ICartRepository CartRepository { get; }
         IOrderRepository OrderRepository { get; }
+        IGenericRepository<RefreshToken> RefreshTokens { get; }
+
         Task<int> CompleteAsync();
     }
 }

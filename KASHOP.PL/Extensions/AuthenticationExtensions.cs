@@ -25,6 +25,7 @@ namespace KASHOP.PL.Extensions
                     ValidateAudience = true,
                     ValidateLifetime = true,
                     ValidateIssuerSigningKey = true,
+                    ClockSkew = TimeSpan.Zero, 
                     ValidIssuer = Configuration["ApiSettings:issuer"],
                     ValidAudience = Configuration["ApiSettings:audience"],
                     IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(Configuration["ApiSettings:SecretKey"])),

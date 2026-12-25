@@ -1,4 +1,5 @@
 ﻿using KASHOP.DAL.Data;
+using KASHOP.DAL.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,6 +15,21 @@ namespace KASHOP.DAL.Repository
         private IProductRepository? _productRepository;
         private ICartRepository? _cartRepository;
         private IOrderRepository? _orderRepository;
+        private IGenericRepository<RefreshToken>? _refreshTokens;
+
+        public IGenericRepository<RefreshToken> RefreshTokens
+        {
+            get
+            {
+                if (_refreshTokens is null)
+                {
+                    _refreshTokens = new GenericRepository<RefreshToken>(_context);
+                }
+                return _refreshTokens;
+            }
+
+        }
+
         public IOrderRepository OrderRepository
         {
             get
@@ -58,7 +74,7 @@ namespace KASHOP.DAL.Repository
         public UnitOfWork(ApplicationDbContext context)
         {
             _context = context;            
-        }
+        }       
         public async Task<int> CompleteAsync()
         {
             return await _context.SaveChangesAsync();

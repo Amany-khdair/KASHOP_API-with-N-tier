@@ -22,6 +22,7 @@ namespace KASHOP.PL.Extensions
             Services.AddScoped<ICartService, CartService>();
             Services.AddScoped<ICheckoutService, BLL.Services.CheckoutService>();
 
+            Services.AddScoped<ITokenService, BLL.Services.TokenService>();
             Services.AddScoped<IFileService, BLL.Services.FileService>();
             Services.AddScoped<IAuthenticationService, AuthenticationService>();
             Services.AddScoped<ISeedData, RoleSeedData>();
