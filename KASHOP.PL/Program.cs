@@ -50,9 +50,9 @@ namespace KASHOP.PL
 
             await app.SeedDatabaseAsync();           
 
-            app.MapControllers();
+            app.MapControllers();            
 
             app.Run();
         }
-    }
+    } 
 }

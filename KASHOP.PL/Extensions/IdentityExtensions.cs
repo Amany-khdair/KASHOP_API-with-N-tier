@@ -12,6 +12,10 @@ namespace KASHOP.PL.Extensions
             services.AddIdentity<ApplicationUser, IdentityRole>(Options =>
             {
                 Options.User.RequireUniqueEmail = true;
+                Options.Lockout.AllowedForNewUsers = true;
+                Options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(5);
+                Options.Lockout.MaxFailedAccessAttempts = 5;
+                Options.SignIn.RequireConfirmedEmail = true;
             })
                 .AddEntityFrameworkStores<ApplicationDbContext>()
                 .AddDefaultTokenProviders();

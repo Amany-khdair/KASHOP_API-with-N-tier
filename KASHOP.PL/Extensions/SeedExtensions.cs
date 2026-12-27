@@ -11,13 +11,23 @@ namespace KASHOP.PL.Extensions
             //if we want to seed the data when the application starts, you can call the DataSeed method of each seed data class here
             using (var scope = app.Services.CreateScope())
             {
-                var services = scope.ServiceProvider;
-                var seeders = services.GetServices<ISeedData>();
-                foreach (var seeder in seeders)
+                var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
+                try
                 {
-                    await seeder.DataSeed();
+                    var seeders = scope.ServiceProvider.GetServices<ISeedData>();
+                    foreach (var seeder in seeders)
+                    {
+                        await seeder.DataSeed();
+                    }
                 }
-            }            
+                catch (Exception ex)
+                {
+                    logger.LogCritical(ex, "Database seeding failed. Application will stop.");
+                    throw; // Rethrow the exception to stop the application
+                }
+
+            }
         }
     }
 }
+

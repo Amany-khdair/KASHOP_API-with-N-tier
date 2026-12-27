@@ -29,6 +29,7 @@ namespace KASHOP.PL.Extensions
             Services.AddScoped<ISeedData, UserSeedData>();
             Services.AddTransient<IEmailSender, EmailSender>();
             Services.AddScoped<IOrderService, BLL.Services.OrderService>();
+            Services.AddScoped<IUserManagementService, UserManagementService>();
 
             Services.Configure<StripeSettings>(Configuration.GetSection("Stripe"));
             StripeConfiguration.ApiKey = Configuration["Stripe:Secretkey"];
