@@ -10,5 +10,9 @@ namespace KASHOP.BLL.Services
     public interface IUserManagementService
     {
         Task<List<UserResponse>> GetUsersAsync(CancellationToken cancellationToken = default);
+        Task<Result<bool>> BlockUserAsync(string userId, BlockUserRequest request, string currentUserId);
+        Task<Result<bool>> UnblockUserAsync(string userId, string currentUserId);
+        Task<Result<bool>> ChangeRoleAsync(string userId, string currentUserId, ChangeRoleRequest request);
     }
+
 }

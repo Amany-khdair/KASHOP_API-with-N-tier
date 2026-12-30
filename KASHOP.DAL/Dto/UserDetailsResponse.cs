@@ -20,5 +20,8 @@ namespace KASHOP.DAL.Dto
 
         public DateTimeOffset? LockoutEnd { get; set; }
         public int AccessFailedCount { get; set; }
+
+        public DateTimeOffset? BlockUntil { get; set; }
+        public string? BlockReason { get; set; }
     }
 }

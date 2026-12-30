@@ -1,9 +1,9 @@
-﻿using KASHOP.BLL.Common;
+﻿using Microsoft.AspNetCore.Identity;
+using KASHOP.BLL.Common;
 using KASHOP.DAL.Dto;
 using KASHOP.DAL.Models;
 using KASHOP.DAL.Repository;
 using Mapster;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 
@@ -18,7 +18,8 @@ namespace KASHOP.BLL.Services
         private readonly IConfiguration _config;
         private readonly IUnitOfWork _unitOfWork;
         private readonly ILogger<AuthenticationService> _logger;
-        public AuthenticationService(UserManager<ApplicationUser> userManager, IEmailSender emailSender, ITokenService tokenService, IConfiguration config, IUnitOfWork unitOfWork, ILogger<AuthenticationService> logger)
+        private readonly SignInManager<ApplicationUser> _signInManager;
+        public AuthenticationService(UserManager<ApplicationUser> userManager, IEmailSender emailSender, ITokenService tokenService, IConfiguration config, IUnitOfWork unitOfWork, ILogger<AuthenticationService> logger, SignInManager<ApplicationUser> signInManager)
         {
             _userManager = userManager;
             _tokenService = tokenService;
@@ -26,6 +27,7 @@ namespace KASHOP.BLL.Services
             _config = config;
             _unitOfWork = unitOfWork;
             _logger = logger;
+            _signInManager = signInManager;
         }
 
         public async Task<Result<bool>> RegisterAsync(RegisterRequest request)
@@ -156,6 +158,19 @@ namespace KASHOP.BLL.Services
             if (!PasswordValid)
             {
                 return Result<AuthTokens>.Fail("Invalid Password");
+            }
+            
+            var signInResult = await _signInManager.CheckPasswordSignInAsync(user, request.Password, lockoutOnFailure: true);
+            if (signInResult.IsLockedOut) return Result<AuthTokens>.Fail("User account is locked. Please try again later.");
+            
+            if (!signInResult.Succeeded)
+            {
+                return Result<AuthTokens>.Fail("Invalid Password");
+            }
+
+            if (user.BlockUntil.HasValue && user.BlockUntil > DateTimeOffset.UtcNow)
+            {
+                return Result<AuthTokens>.Fail($"User account is blocked until {user.BlockUntil.Value}. Reason: {user.BlockReason}");
             }
 
             var token = await _tokenService.GenerateJwt(user);
