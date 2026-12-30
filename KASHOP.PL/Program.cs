@@ -15,6 +15,7 @@ using Microsoft.IdentityModel.Tokens;
 using System.Globalization;
 using System.Text;
 using System.Text.Json.Serialization;
+using Serilog;
 
 namespace KASHOP.PL
 {
@@ -23,6 +24,9 @@ namespace KASHOP.PL
         public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+
+            builder.Host.UseSerilog((context, configuration) =>
+                configuration.ReadFrom.Configuration(context.Configuration));   
 
             // Add services to the container.
             builder.Services.AddApplicationServices(builder.Configuration);

@@ -59,14 +59,20 @@ namespace KASHOP.BLL.Services
             if (user is null)
                 return Result<bool>.Fail("User not found.");
 
+            if (IsBlocked(user))
+                return Result<bool>.Fail("User is already blocked.");
+
             var targetRoles = await _userManager.GetRolesAsync(user);
             if (targetRoles.Contains(AppRoles.SuperAdmin))
                 return Result<bool>.Fail("SuperAdmin Can't be blocked.");
 
             if (targetRoles.Contains(AppRoles.Admin))
             {
-                var currentUser = await _userManager.FindByIdAsync(userId);
+                var currentUser = await _userManager.FindByIdAsync(currentUserId);
                 var isSuperAdmin = currentUserId is not null && await _userManager.IsInRoleAsync(currentUser, AppRoles.SuperAdmin);
+
+                if (currentUser is null)
+                    return Result<bool>.Fail("Current user not found.");
 
                 if (!isSuperAdmin)
                     return Result<bool>.Fail("Only SuperAdmin can block an Admin.");
@@ -100,10 +106,16 @@ namespace KASHOP.BLL.Services
             if (user is null)
                 return Result<bool>.Fail("User not found.");
 
+            if (!IsBlocked(user))
+                return Result<bool>.Fail("User is not blocked.");
+
             var targetRoles = await _userManager.GetRolesAsync(user);
             if (targetRoles.Contains(AppRoles.Admin))
             {
-                var currentUser = await _userManager.FindByIdAsync(userId);
+                var currentUser = await _userManager.FindByIdAsync(currentUserId);
+                if (currentUser is null)
+                    return Result<bool>.Fail("Current user not found.");
+
                 var isSuperAdmin = currentUserId is not null && await _userManager.IsInRoleAsync(currentUser, AppRoles.SuperAdmin);
                 if (!isSuperAdmin)
                     return Result<bool>.Fail("Only SuperAdmin can unblock an Admin.");
@@ -120,6 +132,8 @@ namespace KASHOP.BLL.Services
                     string.Join(", ", updateResult.Errors.Select(e => e.Description))
                 );
 
+            _logger.LogWarning("User {UserId} has been unblocked by {AdminId}.", userId, currentUserId);
+            
             return Result<bool>.Ok(true);
         }
 

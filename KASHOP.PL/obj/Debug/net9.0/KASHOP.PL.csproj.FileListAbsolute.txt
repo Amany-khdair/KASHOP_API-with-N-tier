@@ -188,3 +188,12 @@ C:\Users\hp\Desktop\FullStack course\Bach-End and ASP.Net\app1\KASHOP\KASHOP.PL\
 C:\Users\hp\Desktop\FullStack course\Bach-End and ASP.Net\app1\KASHOP\KASHOP.PL\obj\Debug\net9.0\compressed\yxtvnymq7v-{0}-06xl1840oz-06xl1840oz.gz
 C:\Users\hp\Desktop\FullStack course\Bach-End and ASP.Net\app1\KASHOP\KASHOP.PL\obj\Debug\net9.0\compressed\4uh2c7143d-{0}-j1ysqm8v3j-j1ysqm8v3j.gz
 C:\Users\hp\Desktop\FullStack course\Bach-End and ASP.Net\app1\KASHOP\KASHOP.PL\obj\Debug\net9.0\compressed\3no8lg4rdj-{0}-s4lgjzma9z-s4lgjzma9z.gz
+C:\Users\hp\Desktop\FullStack course\Bach-End and ASP.Net\app1\KASHOP\KASHOP.PL\bin\Debug\net9.0\Serilog.dll
+C:\Users\hp\Desktop\FullStack course\Bach-End and ASP.Net\app1\KASHOP\KASHOP.PL\bin\Debug\net9.0\Serilog.AspNetCore.dll
+C:\Users\hp\Desktop\FullStack course\Bach-End and ASP.Net\app1\KASHOP\KASHOP.PL\bin\Debug\net9.0\Serilog.Extensions.Hosting.dll
+C:\Users\hp\Desktop\FullStack course\Bach-End and ASP.Net\app1\KASHOP\KASHOP.PL\bin\Debug\net9.0\Serilog.Extensions.Logging.dll
+C:\Users\hp\Desktop\FullStack course\Bach-End and ASP.Net\app1\KASHOP\KASHOP.PL\bin\Debug\net9.0\Serilog.Formatting.Compact.dll
+C:\Users\hp\Desktop\FullStack course\Bach-End and ASP.Net\app1\KASHOP\KASHOP.PL\bin\Debug\net9.0\Serilog.Settings.Configuration.dll
+C:\Users\hp\Desktop\FullStack course\Bach-End and ASP.Net\app1\KASHOP\KASHOP.PL\bin\Debug\net9.0\Serilog.Sinks.Console.dll
+C:\Users\hp\Desktop\FullStack course\Bach-End and ASP.Net\app1\KASHOP\KASHOP.PL\bin\Debug\net9.0\Serilog.Sinks.Debug.dll
+C:\Users\hp\Desktop\FullStack course\Bach-End and ASP.Net\app1\KASHOP\KASHOP.PL\bin\Debug\net9.0\Serilog.Sinks.File.dll
